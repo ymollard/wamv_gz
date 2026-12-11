@@ -23,7 +23,8 @@ def generate_launch_description():
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(gz_launch_path),
             launch_arguments={
-                'gz_args': [PathJoinSubstitution([pkg_wamv_gz, 'worlds/wamv_world.sdf'])],
+                # -r: start the simulation directly (no need to click "play")
+                'gz_args': ['-r ', PathJoinSubstitution([pkg_wamv_gz, 'worlds/wamv_world.sdf'])],
                 'on_exit_shutdown': 'True'
             }.items(),
         ),
