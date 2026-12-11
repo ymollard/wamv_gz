@@ -18,6 +18,8 @@ def generate_launch_description():
     sdf_path = os.path.join(get_package_share_directory('wamv_gz'), 'models', 'wamv', 'wamv.sdf')
     with open(sdf_path) as sdf_file:
         robot_description = sdf_file.read()
+    # RViz does not know Gazebo's "model://" URIs, but knows "package://" ones
+    robot_description = robot_description.replace('model://', 'package://wamv_gz/models/')
 
     return LaunchDescription([
         SetEnvironmentVariable(
